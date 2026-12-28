@@ -1,0 +1,14 @@
+xkb_keymap {
+  xkb_keycodes { include "evdev+aliases(qwerty)" };
+  xkb_types { include "complete" };
+  xkb_compat { include "complete" };
+  xkb_symbols {
+    include "pc+us+latam:2+inet(evdev)+omarchy(shift_caps_compose)+altwin(swap_lalt_lwin)"
+    replace key <RALT> { [ Super_R ] };
+    replace key <LSGT> { [ ISO_Level3_Shift ] };
+    modifier_map Mod4 { <RALT> };
+    modifier_map Mod5 { <LSGT> };
+    key <AB08> { symbols[Group2]=[ comma, semicolon, less, less ] };
+    key <AB09> { symbols[Group2]=[ period, colon, greater, greater ] };
+  };
+};

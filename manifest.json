@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "jonaprieto.macmode",
+  "name": "MacMode",
+  "version": "0.2.0",
+  "author": "jonaprieto",
+  "description": "Switch between Omarchy and Mac shortcuts and between US and Latin American keyboards",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "BarWidget.qml"},
+  "barWidget": {"displayName": "MacMode", "description": "Keyboard mode and language", "category": "Tools", "allowMultiple": false, "defaultSection": "right"}
+}

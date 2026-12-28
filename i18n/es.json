@@ -1,0 +1,7 @@
+{
+  "mode": "Modo de teclado",
+  "language": "Idioma",
+  "hint": "Clic para configurar el teclado · Clic derecho o rueda para cambiar de idioma",
+  "error": "MacMode no está disponible. Revisa la configuración de Hyprland.",
+  "mapping": "⌘ Super = Alt / AltGr   ·   ⌥ Alt = Win"
+}

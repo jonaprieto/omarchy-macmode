@@ -1,0 +1,7 @@
+{
+  "mode": "Keyboard mode",
+  "language": "Language",
+  "hint": "Click for keyboard settings · Right-click or scroll to switch language",
+  "error": "MacMode unavailable. Check the Hyprland configuration.",
+  "mapping": "⌘ Super = Alt / AltGr   ·   ⌥ Alt = Win"
+}
