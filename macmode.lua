@@ -6,11 +6,11 @@ local path = os.getenv("PATH") or ""
 if not (":" .. path .. ":"):find(":" .. menus .. ":", 1, true) then
   hl.env("PATH", menus .. ":" .. path)
 end
-dofile(dir .. "width.lua")
 local state = io.open(home .. "/.local/state/omarchy/macmode", "r")
 local mac = state and state:read("*l") == "mac"
 if state then state:close() end
 hl.config({ input = { kb_layout = "us,latam", kb_variant = "" } })
+local held = dofile(dir .. "width.lua")(mac)
 if not mac then return end
 hl.config({ input = { kb_file = dir .. "mac.xkb" } })
 
@@ -42,7 +42,9 @@ shortcut("SUPER + LEFT", "Start of line", "", "Home", "CTRL", "A")
 shortcut("SUPER + RIGHT", "End of line", "", "End", "CTRL", "E")
 shortcut("ALT + LEFT", "Previous word", "CTRL", "Left", "ALT", "B")
 shortcut("ALT + RIGHT", "Next word", "CTRL", "Right", "ALT", "F")
-o.rebind("SUPER + RETURN", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+o.rebind("SUPER + RETURN", "Full screen", function()
+  hl.dispatch(hl.dsp.window.fullscreen({ mode = held() and "maximized" or "fullscreen" }))
+end)
 o.rebind("SUPER + TAB", "Next window", hl.dsp.window.cycle_next())
 o.bind("SUPER + TAB", "Raise window", hl.dsp.window.bring_to_top())
 o.rebind("SUPER + SHIFT + TAB", "Previous window", hl.dsp.window.cycle_next({ next = false }))

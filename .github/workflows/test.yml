@@ -1,0 +1,19 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwayland-dev libxkbcommon-dev lua5.4
+      - name: Build and test
+        run: |
+          cc -Wall -Werror -O2 super.c -o /tmp/macmode-super -lwayland-client -lxkbcommon
+          python3 -B -m unittest
+          XDG_RUNTIME_DIR="$RUNNER_TEMP" lua5.4 test_space.lua
+          bash -n setup

@@ -41,7 +41,7 @@ def main():
     if result.returncode:
         raise SystemExit(result.returncode)
     data = result.stdout
-    if not other:
+    if not other and mac:
         # A conditional Return binding has no static chord for the menu scanner.
         chord = "SPACE + RETURN".ljust(36) + "→ Full width"
         if not plain:

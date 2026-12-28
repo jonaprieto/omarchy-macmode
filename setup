@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+plugin="$HOME/.config/omarchy/plugins/jonaprieto.macmode"
+config="$HOME/.config/hypr/hyprland.lua"
+lib="$HOME/.local/lib/omarchy-macmode"
+[[ -f "$config" && -f "$plugin/macmode.lua" ]] || {
+  echo "Install MacMode on an Omarchy system with Hyprland Lua first." >&2
+  exit 1
+}
+cd "$plugin"
+for tool in python3 cc hyprctl omarchy; do
+  command -v "$tool" >/dev/null || { echo "Missing $tool. See the README prerequisites." >&2; exit 1; }
+done
+omarchy plugin validate "$plugin"
+check_config() {
+  local errors
+  errors=$(hyprctl configerrors) || return 1
+  if [[ -n "${errors//[[:space:]]/}" ]]; then
+    printf '%s\n' "$errors" >&2
+    return 1
+  fi
+}
+check_config
+mkdir -p "$lib"
+tmp=$(mktemp "$lib/super.XXXXXXXX")
+trap 'rm -f -- "$tmp"' EXIT
+cc -O2 -Wall super.c -o "$tmp" -lwayland-client -lxkbcommon
+chmod 755 "$tmp"
+mv -f "$tmp" "$lib/super"
+
+backup=""
+if ! grep -Fq '/jonaprieto.macmode/macmode.lua' "$config"; then
+  backup=$(mktemp "$config.pre-macmode.XXXXXXXX")
+  cp -p "$config" "$backup"
+  printf 'Original configuration saved to %s\n' "$backup"
+  cat >> "$config" <<'LUA'
+
+-- MacMode keyboard profiles
+local macmode = loadfile(os.getenv("HOME") .. "/.config/omarchy/plugins/jonaprieto.macmode/macmode.lua")
+if macmode then macmode() end
+LUA
+fi
+if ! hyprctl reload || ! sleep 0.4 || ! check_config; then
+  if [[ -n "$backup" ]]; then
+    cp -p "$backup" "$config"
+    hyprctl reload
+    echo "Restored the original Hyprland configuration." >&2
+  fi
+  exit 1
+fi
+python3 -B control.py status
+echo "MacMode is ready. Restart the Omarchy shell once for menu labels."

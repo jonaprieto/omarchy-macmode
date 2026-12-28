@@ -3,5 +3,6 @@
   "language": "Language",
   "hint": "Click for keyboard settings · Right-click or scroll to switch language",
   "error": "MacMode unavailable. Check the Hyprland configuration.",
-  "mapping": "⌘ Super = Alt / AltGr   ·   ⌥ Alt = Win"
+  "mapping": "⌘ Super = Alt / AltGr   ·   ⌥ Alt = Win",
+  "hold": "Hold Space for 200 ms to use Super. Space + Return toggles full width."
 }

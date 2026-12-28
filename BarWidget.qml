@@ -112,7 +112,7 @@ BarWidget {
       Options { mode: false }
       Heading {
         visible: root.mac
-        text: strings.t("mapping")
+        text: strings.t("mapping") + "\n" + strings.t("hold")
         font.bold: false
         width: parent.width
         wrapMode: Text.Wrap

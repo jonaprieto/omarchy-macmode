@@ -1,52 +1,98 @@
 # Omarchy MacMode
 
-Click the keyboard indicator to choose Omarchy or Mac mode and US English or Latin American Spanish. The key preview follows the selected mode. Right-click or scroll over the indicator to switch languages. A ⌘ appears in Mac mode. The mode persists across logins. The language survives mode switches and can reset to English on login.
+[![Version](https://badgen.net/github/tag/jonaprieto/omarchy-macmode?label=version)](https://github.com/jonaprieto/omarchy-macmode/releases/latest)
+[![Omarchy plugin](https://badgen.net/badge/Omarchy/plugin/orange)](https://omarchy.org)
+[![Built with QML](https://badgen.net/badge/built%20with/QML/green)](https://doc.qt.io/qt-6/qtqml-index.html)
+[![Build and test](https://github.com/jonaprieto/omarchy-macmode/actions/workflows/test.yml/badge.svg)](https://github.com/jonaprieto/omarchy-macmode/actions/workflows/test.yml)
 
-## Keyboard
+Switch between Mac and [Omarchy](https://omarchy.org) shortcuts from the bar. In Mac mode, either Alt key becomes ⌘ Command. You can also hold **Space** for 200 ms to use it as Super.
 
-Mac mode maps both Alt keys to Command (Super), the left Windows key to Option (Alt), and the ISO angle-bracket key to AltGr. Ctrl and Fn are unchanged. Type < and > with Shift plus comma or period in English and AltGr plus comma or period in Spanish.
+<img src="screenshot.png" alt="MacMode with Mac shortcuts and English selected, showing both Command keys beside the space bar" width="405">
 
-- Command+A/C/V/X, Q, Space and Return use Omarchy selection, clipboard, window close, launcher and fullscreen actions.
-- Command+W/S/Z/Shift+Z/comma send the application shortcuts for closing a tab, saving, undoing, redoing and preferences. App support varies. Save and undo/redo are suppressed in tagged terminals to avoid shell control sequences.
-- Command+Tab cycles windows on the current workspace. Add Shift to reverse.
-- Command+Left/Right goes to the line boundaries. Option+Left/Right moves by word.
+## Install
 
-## Local setup
-
-Designed for the Omarchy Lua configuration, Python 3 and an ISO keyboard. The layout pair applies globally. The widget reads the built-in AT keyboard first. Use the bar to change layouts for all matching keyboards together.
-
-Copy BarWidget.qml, manifest.json, control.py, macmode.lua, mac.xkb, labels.py, width.lua, menus and i18n into ~/.config/omarchy/plugins/jonaprieto.macmode/. Add the following once at the end of ~/.config/hypr/hyprland.lua.
-
-```lua
--- MacMode keyboard profiles
-local macmode = loadfile(os.getenv("HOME") .. "/.config/omarchy/plugins/jonaprieto.macmode/macmode.lua")
-if macmode then macmode() end
-```
+Use Omarchy with a Lua-based Hyprland configuration. MacMode sets the keyboard layouts to **US English and Latin American Spanish** in both modes. The AltGr mapping uses the extra `< >` key on an ISO keyboard.
 
 ```bash
-hyprctl reload
-hyprctl configerrors
-omarchy-shell shell rescanPlugins
-omarchy plugin enable jonaprieto.macmode --before omarchy.keyboard-layout
-omarchy plugin disable omarchy.keyboard-layout
+sudo pacman -S --needed gcc wayland libxkbcommon python
+omarchy plugin add https://github.com/jonaprieto/omarchy-macmode.git --enable
+~/.config/omarchy/plugins/jonaprieto.macmode/setup
 omarchy restart shell
 ```
 
-## Shortcut menus
+The plugin adds the bar icon. The setup script builds the Space helper, backs up `~/.config/hypr/hyprland.lua` before adding the keyboard profile, and reloads Hyprland. Run setup as your regular user.
 
-Mac mode displays ⌘ Super (physical Alt or AltGr) and ⌥ Alt (physical Win). In either mode, hold Space and press Return to toggle full width. Super+Return still toggles fullscreen. A bare Space is sent on release or before the next letter. Holding it alone no longer repeats spaces. The Hyprland configuration prepends the plugin's menus directory to PATH for newly launched programs. Its three commands format the shortcut column in Omarchy, tmux and Herdr. Keep the three scripts in menus executable. Restart the shell after installing for the first time. Later mode changes refresh Super+K automatically. Reopen the tmux and Herdr pickers after switching modes.
+## Try it
 
-## Restore
+1. Click the **keyboard icon** and choose **⌘ Mac**. The bar now shows ⌘ beside EN or ES.
+2. Hold **Space** for a moment and press **K** to open the shortcut picker. Tap Space normally to type a space.
+3. Right-click or scroll over the icon to switch languages. Click **Omarchy** in the menu to restore standard shortcuts and Space behavior.
 
-Remove the three lines above from hyprland.lua. Disabling the widget alone leaves the keyboard profile loaded.
+If you see two language indicators, hide the built-in one with `omarchy plugin disable omarchy.keyboard-layout`.
+
+## Where did Super go?
+
+| Physical key | Mac mode |
+| --- | --- |
+| Left Alt or AltGr | ⌘ Command (Super) |
+| Left Windows | ⌥ Option (Alt) |
+| ISO `< >` | AltGr |
+| Space held for 200 ms | Super until release |
+
+Ctrl and Fn stay in place. For `<` and `>`, use Shift with comma or period in English and AltGr with comma or period in Spanish.
+
+## Shortcuts
+
+| In Mac mode | Action |
+| --- | --- |
+| ⌘ Space | Open the Omarchy launcher |
+| Space + Return | Toggle full width |
+| ⌘ Return | Toggle fullscreen |
+| ⌘ Tab / ⌘ Shift Tab | Cycle windows in the current workspace |
+| ⌘ W / ⌘ Q | Close a tab / close a window |
+| ⌘ C / V / X / A | Copy, paste, cut, select all |
+| ⌘ S / Z / Shift Z | Save, undo, redo |
+| ⌘ , | Open preferences in supported apps |
+| ⌘ ← / → | Go to the start or end of the line |
+| ⌥ ← / → | Move by word |
+| ⌘ Shift 3 / 4 | Capture a monitor or region with Omasnap |
+| ⌘ Shift 5 | Open Snipdeck if installed in `~/.local/bin` |
+
+Space + Return works even before the 200 ms delay. Holding Space alone in Mac mode disables automatic space repetition. In terminals, MacMode skips save and undo/redo to avoid sending shell control sequences.
+
+## Update
+
+```bash
+omarchy plugin update jonaprieto.macmode
+~/.config/omarchy/plugins/jonaprieto.macmode/setup
+```
+
+## Remove
+
+Remove the three lines starting with `-- MacMode keyboard profiles` from `~/.config/hypr/hyprland.lua`. Disabling the bar icon alone leaves the keyboard profile loaded.
 
 ```bash
 hyprctl reload
 hyprctl configerrors
-omarchy plugin enable omarchy.keyboard-layout
-omarchy plugin disable jonaprieto.macmode
+omarchy plugin remove jonaprieto.macmode
 ```
 
-## Screenshots in Mac mode
+If you hid the original indicator, run `omarchy plugin enable omarchy.keyboard-layout`. The compiled helper remains at `~/.local/lib/omarchy-macmode/super`.
 
-Command is physical Alt. Command+Shift+3 captures the focused monitor. Command+Shift+4 opens Omasnap's smart picker. Drag a region or click a window. Add Control to either shortcut for clipboard-only output. Command+Shift+5 opens Snipdeck (requires ~/.local/bin/snipdeck). Move a window to workspace 3, 4 or 5 with Control+Option+Command+Shift and the number. Standard Omarchy mode retains its original bindings.
+<details>
+<summary>How it works and how to test it</summary>
+
+Hyprland handles the tap and hold timing. A small Wayland helper watches a flag in `XDG_RUNTIME_DIR` and sends only the Super modifier. It releases Super on reload or after a 30-second safety timeout and exits after a minute idle.
+
+MacMode puts its `menus` directory first in Hyprland’s PATH so the Omarchy, tmux and Herdr shortcut pickers can display ⌘ Super and ⌥ Alt. The mode persists across logins. The language may reset to English on login.
+
+Run these checks from the repository root with Python 3, Lua and a C compiler installed.
+
+```bash
+python3 -B -m unittest
+lua test_space.lua
+cc -Wall -Werror -O2 super.c -o /tmp/macmode-super -lwayland-client -lxkbcommon
+omarchy plugin validate "$PWD"
+```
+
+</details>
