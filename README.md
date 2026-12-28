@@ -96,3 +96,19 @@ omarchy plugin validate "$PWD"
 ```
 
 </details>
+
+## Optional selection copying in Foot
+
+To paste highlighted text with ⌘V, add this line at the end of the
+`[main]` section in `~/.config/foot/foot.ini` after creating the file below.
+
+```ini
+include=~/.local/state/omarchy/macmode-foot.ini
+```
+
+Create the empty file with `touch ~/.local/state/omarchy/macmode-foot.ini`,
+then switch to Omarchy and back to Mac from the widget. Open a new Foot
+window after changing modes. In Mac mode selecting text replaces the clipboard
+and may save it in clipboard history. In Omarchy mode Foot uses its normal
+settings. Hold Shift while dragging if tmux or another program captures the mouse.
+To opt out, remove the include line and then the file.

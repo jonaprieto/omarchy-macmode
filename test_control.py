@@ -48,3 +48,19 @@ class ProfileTests(unittest.TestCase):
         select.assert_called_once_with(1)
         control.run("en")
         select.assert_called_with(0)
+
+
+class FootTests(unittest.TestCase):
+    def test_selection_follows_mode_only_when_opted_in(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as directory, patch.object(control, "STATE", Path(directory) / "macmode"):
+            profile = Path(directory) / "macmode-foot.ini"
+            control.update_foot(True)
+            self.assertFalse(profile.exists())
+            profile.touch()
+            control.update_foot(True)
+            self.assertIn("selection-target=both", profile.read_text())
+            control.update_foot(False)
+            self.assertNotIn("selection-target", profile.read_text())

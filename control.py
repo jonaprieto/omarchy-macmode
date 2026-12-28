@@ -36,6 +36,15 @@ def active():
     return str(KEYMAP) in ctl("getoption", "input:kb_file")
 
 
+def update_foot(mac):
+    # Only manage the opt-in include, never rewrite the user's foot.ini.
+    profile = STATE.with_name("macmode-foot.ini")
+    if profile.is_file():
+        temp = profile.with_suffix(".ini.tmp")
+        temp.write_text("[main]\nselection-target=both\n" if mac else "# Use Foot defaults\n")
+        temp.replace(profile)
+
+
 def apply(mac):
     STATE.parent.mkdir(parents=True, exist_ok=True)
     temp = STATE.with_suffix(".tmp")
@@ -48,6 +57,7 @@ def apply(mac):
             errors = ctl("configerrors")
             if errors:
                 raise RuntimeError(errors)
+            update_foot(mac)
             return
     raise RuntimeError("Keyboard profile failed to load")
 
