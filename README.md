@@ -55,7 +55,7 @@ Ctrl and Fn stay in place. For `<` and `>`, use Shift with comma or period in En
 | ⌘ , | Open preferences in supported apps |
 | ⌘ ← / → | Go to the start or end of the line |
 | ⌥ ← / → | Move by word |
-| ⌘ Shift 3 / 4 | Capture a monitor or region with Omasnap |
+| ⌘ Shift 3 / 4 | Capture a monitor or region with Snipdeck if installed, otherwise with Omasnap |
 | ⌘ Shift 5 | Open Snipdeck if installed in `~/.local/bin` |
 
 Space + Return works even before the 200 ms delay. Holding Space alone in Mac mode disables automatic space repetition. In terminals, MacMode skips save and undo/redo to avoid sending shell control sequences.

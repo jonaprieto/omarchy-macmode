@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "jonaprieto.macmode",
   "name": "MacMode",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": "jonaprieto",
   "description": "Switch between Omarchy and Mac shortcuts and between US and Latin American keyboards",
   "kinds": ["bar-widget"],

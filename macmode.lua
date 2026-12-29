@@ -50,17 +50,21 @@ o.bind("SUPER + TAB", "Raise window", hl.dsp.window.bring_to_top())
 o.rebind("SUPER + SHIFT + TAB", "Previous window", hl.dsp.window.cycle_next({ next = false }))
 
 -- Use physical number keys on both the US and Latin American layouts.
+local snipdeck = home .. "/.local/bin/snipdeck"
+local installed = io.open(snipdeck, "r")
+if installed then installed:close() end
+local capture_command = installed and snipdeck .. " --quick " or "omasnap "
 local captures = {
-  [3] = { "Screenshot focused monitor", "omasnap fullscreen" },
-  [4] = { "Screenshot region or window", "omasnap smart" },
-  [5] = { "Open Snipdeck", home .. "/.local/bin/snipdeck" },
+  [3] = { "Screenshot focused monitor", "fullscreen" },
+  [4] = { "Screenshot region or window", "smart" },
+  [5] = { "Open Snipdeck" },
 }
 for number = 3, 5 do
   local key = "code:" .. (number + 9)
   local capture = captures[number]
-  o.rebind("SUPER + SHIFT + " .. key, capture[1], capture[2])
-  if number ~= 5 then
-    o.bind("SUPER + CTRL + SHIFT + " .. key, capture[1] .. " to clipboard", capture[2] .. " --copy")
+  o.rebind("SUPER + SHIFT + " .. key, capture[1], capture[2] and capture_command .. capture[2] or snipdeck)
+  if capture[2] then
+    o.bind("SUPER + CTRL + SHIFT + " .. key, capture[1] .. " to clipboard", "omasnap " .. capture[2] .. " --copy")
   end
   o.bind("SUPER + CTRL + ALT + SHIFT + " .. key, "Move window to workspace " .. number,
     o.workspaces.move_window(number))
