@@ -49,16 +49,34 @@ Ctrl and Fn stay in place. For `<` and `>`, use Shift with comma or period in En
 | Space + Return | Toggle full width |
 | ⌘ Return | Toggle fullscreen |
 | ⌘ Tab / ⌘ Shift Tab | Cycle windows in the current workspace |
+| ⌘ ` | Next window of the same app |
+| ⌃ ← / → | Previous or next workspace |
+| ⌃ ⌘ Q | Lock the screen |
 | ⌘ W / ⌘ Q | Close a tab / close a window |
+| ⌘ T / Shift T / N | New tab, reopen the closed tab, new window |
 | ⌘ C / V / X / A | Copy, paste, cut, select all |
 | ⌘ S / Z / Shift Z | Save, undo, redo |
+| ⌘ F / R / L / O / P / D | Same as Ctrl with that letter: find, reload, address bar and so on |
+| ⌘ B / I / U | Bold, italic, underline |
+| ⌘ / | Toggle a comment in code editors |
+| ⌘ − / = | Zoom out or in |
 | ⌘ , | Open preferences in supported apps |
 | ⌘ ← / → | Go to the start or end of the line |
+| ⌘ ↑ / ↓ | Go to the start or end of the document |
 | ⌥ ← / → | Move by word |
+| Shift with any of those arrows | Select instead of move |
+| ⌘ ⌫ | Delete to the start of the line |
+| ⌥ ⌫ / ⌥ Delete | Delete the previous or next word |
 | ⌘ Shift 3 / 4 | Capture a monitor or region with Snipdeck if installed, otherwise with Omasnap |
 | ⌘ Shift 5 | Open Snipdeck if installed in `~/.local/bin` |
 
-Space + Return works even before the 200 ms delay. Holding Space alone in Mac mode disables automatic space repetition. In terminals, MacMode skips save and undo/redo to avoid sending shell control sequences.
+Undo, redo, zoom, word movement and deletion repeat while you hold the keys.
+
+Some of these replace an Omarchy shortcut. Hold Space instead of ⌘ to get the original: Space + ← focuses the window on the left, Space + F is fullscreen, Space + T toggles floating. ⌘ K and ⌘ with a number keep their Omarchy actions in both cases.
+
+Space + Return works even before the 200 ms delay. Holding Space alone in Mac mode disables automatic space repetition.
+
+In terminals, ⌘ Z sends the undo key that Bash, Zsh and Claude Code understand (not in Kitty, which uses it for the font size). ⌘ W closes the window and ⌘ T opens a new one if the terminal has no tabs. Shortcuts with no terminal equivalent, such as save, cut and redo, do nothing there, so no control sequence reaches the shell.
 
 ## Update
 
@@ -91,6 +109,7 @@ Run these checks from the repository root with Python 3, Lua and a C compiler in
 ```bash
 python3 -B -m unittest
 lua test_space.lua
+lua test_shortcuts.lua
 cc -Wall -Werror -O2 super.c -o /tmp/macmode-super -lwayland-client -lxkbcommon
 omarchy plugin validate "$PWD"
 ```

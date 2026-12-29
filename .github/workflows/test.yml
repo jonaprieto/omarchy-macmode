@@ -16,4 +16,5 @@ jobs:
           cc -Wall -Werror -O2 super.c -o /tmp/macmode-super -lwayland-client -lxkbcommon
           python3 -B -m unittest
           XDG_RUNTIME_DIR="$RUNNER_TEMP" lua5.4 test_space.lua
+          lua5.4 test_shortcuts.lua
           bash -n setup
