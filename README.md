@@ -3,11 +3,12 @@
 [![Version](https://badgen.net/github/tag/jonaprieto/omarchy-macmode?label=version)](https://github.com/jonaprieto/omarchy-macmode/releases/latest)
 [![Omarchy plugin](https://badgen.net/badge/Omarchy/plugin/orange)](https://omarchy.org)
 [![Built with QML](https://badgen.net/badge/built%20with/QML/green)](https://doc.qt.io/qt-6/qtqml-index.html)
+[![License: MIT](https://badgen.net/badge/license/MIT/blue)](LICENSE)
 [![Build and test](https://github.com/jonaprieto/omarchy-macmode/actions/workflows/test.yml/badge.svg)](https://github.com/jonaprieto/omarchy-macmode/actions/workflows/test.yml)
 
 Switch between Mac and [Omarchy](https://omarchy.org) shortcuts from the bar. In Mac mode, either Alt key becomes ⌘ Command. You can also hold **Space** for 200 ms to use it as Super.
 
-<img src="screenshot.png" alt="MacMode with Mac shortcuts and English selected, showing both Command keys beside the space bar" width="405">
+<img src="preview.png" alt="MacMode with Mac shortcuts and English selected, showing both Command keys beside the space bar" width="405">
 
 ## Install
 
@@ -131,3 +132,7 @@ window after changing modes. In Mac mode selecting text replaces the clipboard
 and may save it in clipboard history. In Omarchy mode Foot uses its normal
 settings. Hold Shift while dragging if tmux or another program captures the mouse.
 To opt out, remove the include line and then the file.
+
+## License
+
+[MIT](LICENSE), the same as Omarchy.
